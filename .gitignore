@@ -1,0 +1,8 @@
+node_modules/
+.env
+dist/
+src/uploads/*.jpg
+src/uploads/*.jpeg
+src/uploads/*.png
+src/uploads/*.webp
+src/uploads/*.gif
