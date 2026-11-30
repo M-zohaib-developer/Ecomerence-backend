@@ -13,6 +13,14 @@ const withImages = (p) => ({
   collection: p.collection?.name || null,
 });
 
+const withImagesAdmin = (p) => ({
+  ...p.toJSON(),
+  images: (p.images || []).sort((a, b) => a.sortOrder - b.sortOrder).map((i) => i.url),
+  imageDetails: (p.images || []).sort((a, b) => a.sortOrder - b.sortOrder).map((i) => ({ id: i.id, url: i.url, isPrimary: i.isPrimary })),
+  category: p.category?.name || null,
+  collection: p.collection?.name || null,
+});
+
 /* ═══════════════════════════════════════════
    PUBLIC ROUTES
    ═══════════════════════════════════════════ */
@@ -121,7 +129,7 @@ const adminGetAll = async (req, res, next) => {
       limit: Number(limit),
       offset,
     });
-    res.json({ products: rows.map(withImages), total: count, page: Number(page), limit: Number(limit) });
+    res.json({ products: rows.map(withImagesAdmin), total: count, page: Number(page), limit: Number(limit) });
   } catch (err) { next(err); }
 };
 
@@ -189,11 +197,16 @@ const update = async (req, res, next) => {
     }
     await product.update(updates);
 
-    // If new images uploaded, append them
-    if (req.imageUrls && req.imageUrls.length > 0) {
+    const imageList = [...(req.imageUrls || [])];
+    const extraImageUrls = req.body.imageUrls;
+    if (extraImageUrls) {
+      const parsed = typeof extraImageUrls === 'string' ? JSON.parse(extraImageUrls) : extraImageUrls;
+      imageList.push(...parsed);
+    }
+    if (imageList.length > 0) {
       const existing = await ProductImage.count({ where: { productId: product.id } });
       await ProductImage.bulkCreate(
-        req.imageUrls.map((url, i) => ({
+        imageList.map((url, i) => ({
           productId: product.id, url,
           isPrimary: existing === 0 && i === 0,
           sortOrder: existing + i,
