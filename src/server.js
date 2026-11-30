@@ -4,23 +4,56 @@
  */
 const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
-const express  = require('express');
-const cors     = require('cors');
+const express   = require('express');
+const cors      = require('cors');
+const helmet    = require('helmet');
+const rateLimit = require('express-rate-limit');
 const { sequelize } = require('./models');
 
 const app = express();
+const isProd = process.env.NODE_ENV === 'production';
+
+/* ── Security headers ── */
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+}));
+
+/* ── Trust proxy (required behind nginx/cloudflare for rate-limiter) ── */
+if (isProd) app.set('trust proxy', 1);
 
 /* ── CORS ── */
+const allowedOrigins = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(',').map(o => o.trim())
+  : ['http://localhost:5173', 'http://localhost:3000'];
+
 app.use(cors({
-  origin: [
-    process.env.FRONTEND_URL || 'http://localhost:5173',
-    'http://localhost:5173',
-    'http://localhost:3000',
-  ],
+  origin: isProd
+    ? allowedOrigins
+    : ['http://localhost:5173', 'http://localhost:3000'],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-device-id'],
 }));
+
+/* ── Rate limiting ── */
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: isProd ? 100 : 1000,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many requests, please try again later.' },
+});
+app.use('/api/', apiLimiter);
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: isProd ? 20 : 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many auth attempts, please try again later.' },
+});
+app.use('/api/auth/login', authLimiter);
+app.use('/api/auth/signup', authLimiter);
 
 /* ── Body parsers ── */
 app.use(express.json({ limit: '20mb' }));
@@ -43,8 +76,10 @@ app.use('/api/wishlist',    require('./routes/wishlist'));
 app.use('/api/orders',      require('./routes/orders'));
 app.use('/api/newsletter',  require('./routes/newsletter'));
 app.use('/api/contact',     require('./routes/contact'));
-app.use('/api/content',     require('./routes/content'));
-app.use('/api/admin',       require('./routes/admin'));
+app.use('/api/content',           require('./routes/content'));
+app.use('/api/store-settings',    require('./routes/storeSettings'));
+app.use('/api/homepage-sections', require('./routes/homepageSections'));
+app.use('/api/admin',             require('./routes/admin'));
 
 /* ── 404 ── */
 app.use((_req, res) => res.status(404).json({ message: 'Route not found' }));
@@ -60,8 +95,7 @@ const PORT = Number(process.env.PORT) || 4000;
     await sequelize.authenticate();
     console.log('✔ MySQL connected');
 
-    // Sync all models — alter:true is safe for development (won't drop data)
-    await sequelize.sync({ alter: true });
+    await sequelize.sync(isProd ? {} : { alter: true });
     console.log('✔ Database synced');
 
     app.listen(PORT, () => {

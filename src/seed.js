@@ -16,7 +16,7 @@ require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const bcrypt = require('bcryptjs');
 const {
   sequelize, User, Category, Collection, Product, ProductImage,
-  Review, PageContent, NewsletterSubscriber,
+  Review, PageContent, NewsletterSubscriber, StoreSetting, HomepageSection,
 } = require('./models');
 
 const slugify = require('./utils/slugify');
@@ -521,6 +521,62 @@ async function run() {
 
   await PageContent.bulkCreate(content);
   console.log('✔ Page content created');
+
+  /* ── Store Settings ── */
+  const storeSettings = [
+    { key: 'storeName', value: 'SurgiPro', type: 'text' },
+    { key: 'storeTagline', value: 'Professional Surgical Instruments', type: 'text' },
+    { key: 'storeLogo', value: '', type: 'image' },
+    { key: 'storeFavicon', value: '', type: 'text' },
+    { key: 'storeEmail', value: 'info@surgipro.com', type: 'text' },
+    { key: 'storePhone', value: '+92 52 123 4567', type: 'text' },
+    { key: 'storeAddress', value: 'Industrial Area, Sialkot 51310, Pakistan', type: 'text' },
+    { key: 'storeCurrency', value: 'USD', type: 'text' },
+    { key: 'storeCurrencySymbol', value: '$', type: 'text' },
+    { key: 'freeShippingThreshold', value: '100', type: 'text' },
+    { key: 'returnPolicy', value: 'Not satisfied? Return within 30 days for a full refund. Items must be unused and in original packaging.', type: 'text' },
+    { key: 'shippingPolicy', value: 'Free worldwide shipping on orders over $100. Express delivery available. Orders processed within 1-2 business days.', type: 'text' },
+    { key: 'warrantyPolicy', value: 'All instruments come with a lifetime warranty against manufacturing defects. Free sharpening service included for the first year.', type: 'text' },
+    { key: 'privacyPolicy', value: 'We respect your privacy. Personal information collected during checkout is used solely to process and deliver your order. We do not sell or share your data with third parties. For questions, contact our support team.', type: 'text' },
+    { key: 'termsAndConditions', value: 'By placing an order, you agree to our terms. All products are subject to availability. Prices may change without notice. We reserve the right to cancel orders due to pricing errors or stock issues. See our return and warranty policies for post-purchase terms.', type: 'text' },
+    { key: 'socialInstagram', value: '#', type: 'text' },
+    { key: 'socialFacebook', value: '#', type: 'text' },
+    { key: 'socialLinkedin', value: '#', type: 'text' },
+    { key: 'socialYoutube', value: '#', type: 'text' },
+    { key: 'loginRequiredForCart', value: 'true', type: 'boolean' },
+    { key: 'primaryColor', value: '#0d4f4f', type: 'text' },
+    { key: 'accentColor', value: '#c8a97e', type: 'text' },
+  ];
+  await StoreSetting.bulkCreate(storeSettings);
+  console.log('✔ Store settings created');
+
+  /* ── Homepage Sections ── */
+  const homepageSections = [
+    { sectionKey: 'hero', title: 'Hero Banner', type: 'hero', sortOrder: 0, enabled: true },
+    { sectionKey: 'trusted_by', title: 'Trusted By', type: 'trusted_by', sortOrder: 1, enabled: true },
+    { sectionKey: 'categories', title: 'Shop by Category', type: 'category_products', sortOrder: 2, enabled: true, config: JSON.stringify({ showCategoryGrid: true }) },
+    { sectionKey: 'bestsellers', title: 'Bestselling Instruments', type: 'featured', filterBadge: 'Bestseller', sortOrder: 3, enabled: true, maxProducts: 12 },
+    { sectionKey: 'scissors_shears', title: 'Scissors & Shears', type: 'category_products', categoryId: categories['Scissors & Shears'].id, sortOrder: 4, enabled: true, maxProducts: 12 },
+    { sectionKey: 'craft_story', title: 'Our Quality', type: 'craft_story', sortOrder: 5, enabled: true },
+    { sectionKey: 'forceps_clamps', title: 'Forceps & Clamps', type: 'category_products', categoryId: categories['Forceps & Clamps'].id, sortOrder: 6, enabled: true, maxProducts: 12 },
+    { sectionKey: 'stats_band', title: 'By The Numbers', type: 'stats', sortOrder: 7, enabled: true },
+    { sectionKey: 'featured_collection', title: 'Featured Collection', type: 'featured', filterFeatured: true, sortOrder: 8, enabled: true, maxProducts: 12 },
+    { sectionKey: 'retractors', title: 'Retractors', type: 'category_products', categoryId: categories['Retractors'].id, sortOrder: 9, enabled: true, maxProducts: 12 },
+    { sectionKey: 'scalpels_blades', title: 'Scalpels & Blades', type: 'category_products', categoryId: categories['Scalpels & Blades'].id, sortOrder: 10, enabled: true, maxProducts: 12 },
+    { sectionKey: 'process', title: 'Our Process', type: 'process', sortOrder: 11, enabled: true },
+    { sectionKey: 'needle_holders', title: 'Needle Holders', type: 'category_products', categoryId: categories['Needle Holders'].id, sortOrder: 12, enabled: true, maxProducts: 12 },
+    { sectionKey: 'diagnostic_tools', title: 'Diagnostic Tools', type: 'category_products', categoryId: categories['Diagnostic Tools'].id, sortOrder: 13, enabled: true, maxProducts: 12 },
+    { sectionKey: 'general_surgery', title: 'General Surgery Set', type: 'collection', collectionId: collections['General Surgery Set'].id, sortOrder: 14, enabled: true, maxProducts: 12 },
+    { sectionKey: 'microsurgery', title: 'Microsurgery Kit', type: 'collection', collectionId: collections['Microsurgery Kit'].id, sortOrder: 15, enabled: true, maxProducts: 12 },
+    { sectionKey: 'new_arrivals', title: 'New Arrivals', type: 'featured', filterBadge: 'New', sortOrder: 16, enabled: true, maxProducts: 12 },
+    { sectionKey: 'testimonials', title: 'Surgeon Testimonials', type: 'testimonials', sortOrder: 17, enabled: true },
+    { sectionKey: 'sale_items', title: 'On Sale', type: 'featured', filterBadge: 'Sale', sortOrder: 18, enabled: true, maxProducts: 12 },
+    { sectionKey: 'gallery', title: 'Lifestyle Gallery', type: 'gallery', sortOrder: 19, enabled: true },
+    { sectionKey: 'promises', title: 'Our Promises', type: 'promises', sortOrder: 20, enabled: true },
+    { sectionKey: 'newsletter', title: 'Newsletter', type: 'newsletter', sortOrder: 21, enabled: true },
+  ];
+  await HomepageSection.bulkCreate(homepageSections);
+  console.log('✔ Homepage sections created');
 
   /* ── Newsletter sample ── */
   await NewsletterSubscriber.bulkCreate([

@@ -25,6 +25,21 @@ const authenticate = async (req, res, next) => {
   }
 };
 
+const optionalAuth = async (req, res, next) => {
+  try {
+    const header = req.headers.authorization || '';
+    const token  = header.startsWith('Bearer ') ? header.slice(7) : null;
+    if (!token) return next();
+
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    const user    = await User.findByPk(payload.id, {
+      attributes: ['id', 'name', 'email', 'role', 'avatar'],
+    });
+    if (user) req.user = user;
+  } catch {}
+  next();
+};
+
 const adminOnly = (req, res, next) => {
   if (!req.user || req.user.role !== 'admin') {
     return res.status(403).json({ message: 'Admin access required' });
@@ -32,4 +47,4 @@ const adminOnly = (req, res, next) => {
   next();
 };
 
-module.exports = { authenticate, adminOnly };
+module.exports = { authenticate, optionalAuth, adminOnly };

@@ -27,7 +27,7 @@ const create = async (req, res, next) => {
     const { name, description, sortOrder } = req.body;
     if (!name) return res.status(400).json({ message: 'name is required' });
     const slug  = slugify(name);
-    const image = req.imageUrl || null;
+    const image = req.imageUrl || req.body.imageUrl || null;
     const cat   = await Category.create({ name, slug, description, image, sortOrder: Number(sortOrder || 0) });
     res.status(201).json(cat);
   } catch (err) { next(err); }
@@ -41,7 +41,7 @@ const update = async (req, res, next) => {
     const { name, description, sortOrder } = req.body;
     const updates = { description, sortOrder };
     if (name) { updates.name = name; updates.slug = slugify(name); }
-    if (req.imageUrl) updates.image = req.imageUrl;
+    if (req.imageUrl || req.body.imageUrl) updates.image = req.imageUrl || req.body.imageUrl;
     await cat.update(updates);
     res.json(cat);
   } catch (err) { next(err); }

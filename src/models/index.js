@@ -147,6 +147,7 @@ const Order = sequelize.define('Order', {
   subtotal:   { type: DataTypes.DECIMAL(10, 2), allowNull: false },
   shipping:   { type: DataTypes.DECIMAL(10, 2), allowNull: false, defaultValue: 0 },
   total:      { type: DataTypes.DECIMAL(10, 2), allowNull: false },
+  currency:   { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'USD' },
   status:     { type: DataTypes.ENUM('pending', 'confirmed', 'shipped', 'delivered', 'cancelled'), defaultValue: 'pending' },
   notes:      { type: DataTypes.TEXT, allowNull: true },
 }, { tableName: 'orders' });
@@ -189,6 +190,34 @@ const PageContent = sequelize.define('PageContent', {
     { unique: true, fields: ['page', 'section', 'key'] },
   ],
 });
+
+/* ════════════════════════════════════════════════
+   STORE SETTINGS  (singleton — one row controls the store)
+   ════════════════════════════════════════════════ */
+const StoreSetting = sequelize.define('StoreSetting', {
+  id:              { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
+  key:             { type: DataTypes.STRING(80), allowNull: false, unique: true },
+  value:           { type: DataTypes.TEXT('medium'), allowNull: true },
+  type:            { type: DataTypes.ENUM('text', 'image', 'json', 'boolean'), defaultValue: 'text' },
+}, { tableName: 'store_settings' });
+
+/* ════════════════════════════════════════════════
+   HOMEPAGE SECTIONS  (admin-controlled section order & visibility)
+   ════════════════════════════════════════════════ */
+const HomepageSection = sequelize.define('HomepageSection', {
+  id:          { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
+  sectionKey:  { type: DataTypes.STRING(80), allowNull: false, unique: true },
+  title:       { type: DataTypes.STRING(160), allowNull: false },
+  type:        { type: DataTypes.ENUM('hero', 'banner', 'category_products', 'featured', 'collection', 'testimonials', 'newsletter', 'promises', 'stats', 'craft_story', 'process', 'trusted_by', 'gallery', 'custom'), defaultValue: 'category_products' },
+  categoryId:  { type: DataTypes.UUID, allowNull: true, references: { model: 'categories', key: 'id' } },
+  collectionId:{ type: DataTypes.UUID, allowNull: true, references: { model: 'collections', key: 'id' } },
+  filterBadge: { type: DataTypes.STRING(50), allowNull: true },
+  filterFeatured: { type: DataTypes.BOOLEAN, allowNull: true },
+  maxProducts: { type: DataTypes.INTEGER, defaultValue: 12 },
+  enabled:     { type: DataTypes.BOOLEAN, defaultValue: true },
+  sortOrder:   { type: DataTypes.INTEGER, defaultValue: 0 },
+  config:      { type: DataTypes.TEXT('medium'), allowNull: true },
+}, { tableName: 'homepage_sections' });
 
 /* ════════════════════════════════════════════════
    CONTACT MESSAGES
@@ -234,6 +263,10 @@ OrderItem.belongsTo(Product, { foreignKey: 'productId', as: 'product' });
 // Wishlist
 WishlistItem.belongsTo(Product, { foreignKey: 'productId', as: 'product' });
 
+// HomepageSection → Category / Collection
+HomepageSection.belongsTo(Category, { foreignKey: 'categoryId', as: 'category' });
+HomepageSection.belongsTo(Collection, { foreignKey: 'collectionId', as: 'collection' });
+
 module.exports = {
   sequelize,
   User,
@@ -250,4 +283,6 @@ module.exports = {
   NewsletterSubscriber,
   PageContent,
   ContactMessage,
+  StoreSetting,
+  HomepageSection,
 };

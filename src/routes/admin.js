@@ -14,6 +14,8 @@ const nc  = require('../controllers/newsletterController');
 const ctC = require('../controllers/contactController');
 const pg  = require('../controllers/pageContentController');
 const ac  = require('../controllers/adminController');
+const ss  = require('../controllers/storeSettingsController');
+const hs  = require('../controllers/homepageSectionController');
 
 // Apply auth to ALL admin routes
 router.use(authenticate, adminOnly);
@@ -71,5 +73,18 @@ router.get('/content',        pg.adminGetAll);
 router.post('/content',       ...upload.single('image', 'content'), pg.create);
 router.put('/content/:id',    ...upload.single('image', 'content'), pg.update);
 router.delete('/content/:id', pg.remove);
+
+/* ── Store settings ── */
+router.get('/store-settings',           ss.adminGetAll);
+router.put('/store-settings/bulk',      ss.bulkUpdate);
+router.put('/store-settings/:key',      ...upload.single('image', 'settings'), ss.upsert);
+router.delete('/store-settings/:key',   ss.remove);
+
+/* ── Homepage sections ── */
+router.get('/homepage-sections',           hs.adminGetAll);
+router.post('/homepage-sections',          hs.create);
+router.put('/homepage-sections/reorder',   hs.reorder);
+router.put('/homepage-sections/:id',       hs.update);
+router.delete('/homepage-sections/:id',    hs.remove);
 
 module.exports = router;

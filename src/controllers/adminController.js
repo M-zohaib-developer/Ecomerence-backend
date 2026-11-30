@@ -70,6 +70,13 @@ const updateUser = async (req, res, next) => {
     const user = await User.findByPk(req.params.id);
     if (!user) return res.status(404).json({ message: 'User not found' });
     const { name, email, role, phone, password } = req.body;
+
+    if (role && role !== 'admin' && user.role === 'admin') {
+      const adminCount = await User.count({ where: { role: 'admin' } });
+      if (adminCount <= 1)
+        return res.status(400).json({ message: 'Cannot demote the last admin account' });
+    }
+
     const updates = {};
     if (name)  updates.name  = name;
     if (email) updates.email = email.toLowerCase();
@@ -90,6 +97,13 @@ const deleteUser = async (req, res, next) => {
       return res.status(400).json({ message: 'Cannot delete your own account' });
     const user = await User.findByPk(req.params.id);
     if (!user) return res.status(404).json({ message: 'User not found' });
+
+    if (user.role === 'admin') {
+      const adminCount = await User.count({ where: { role: 'admin' } });
+      if (adminCount <= 1)
+        return res.status(400).json({ message: 'Cannot delete the last admin account' });
+    }
+
     await user.destroy();
     res.json({ message: 'User deleted' });
   } catch (err) { next(err); }

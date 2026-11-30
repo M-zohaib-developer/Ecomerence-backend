@@ -142,7 +142,7 @@ const create = async (req, res, next) => {
       slug, name, categoryId, collectionId: collectionId || null,
       price, compareAtPrice: compareAtPrice || null,
       shortDescription, description, material, dimensions, finish, care,
-      badge: badge || null, featured: !!featured,
+      badge: badge || null, featured: featured === true || featured === 'true',
       stock: Number(stock || 0), sortOrder: Number(sortOrder || 0),
       status: status || 'active',
     });
@@ -183,6 +183,7 @@ const update = async (req, res, next) => {
     ];
     const updates = {};
     fields.forEach((f) => { if (req.body[f] !== undefined) updates[f] = req.body[f]; });
+    if (updates.featured !== undefined) updates.featured = updates.featured === true || updates.featured === 'true';
     if (updates.name && updates.name !== product.name) {
       updates.slug = await uniqueSlug(slugify(updates.name), product.id);
     }

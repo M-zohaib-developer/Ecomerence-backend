@@ -1,7 +1,20 @@
 /**
  * Orders — place order, user history, admin full management
  */
-const { Order, OrderItem, CartItem, Cart, Product } = require('../models');
+const { Order, OrderItem, CartItem, Cart, Product, StoreSetting } = require('../models');
+
+const FLAT_SHIPPING_RATE = 12;
+
+async function getShippingConfig() {
+  const row = await StoreSetting.findOne({ where: { key: 'freeShippingThreshold' } });
+  const threshold = row ? parseFloat(row.value) : 100;
+  return { threshold: isNaN(threshold) ? 100 : threshold };
+}
+
+async function getCurrencyCode() {
+  const row = await StoreSetting.findOne({ where: { key: 'storeCurrency' } });
+  return row?.value || 'USD';
+}
 
 /* ═══════════════════════════════════════════
    PUBLIC / CUSTOMER
@@ -18,40 +31,63 @@ const placeOrder = async (req, res, next) => {
       return res.status(400).json({ message: 'email, fullName, address, city, postalCode are required' });
 
     const deviceId = req.headers['x-device-id'];
+    const userId   = req.user?.id || null;
     const cart     = deviceId ? await Cart.findOne({ where: { deviceId } }) : null;
-    const lines    = cart
+    const cartLines = cart
       ? await CartItem.findAll({ where: { cartId: cart.id }, include: [{ model: Product, as: 'product' }] })
       : [];
 
-    // Also accept explicit items array in body (for direct checkout without cart)
-    const bodyItems = req.body.items; // [{ productId, productName, unitPrice, quantity, variant }]
-    const items = lines.length > 0
-      ? lines.map((l) => ({
+    if (cartLines.length === 0) {
+      const bodyItems = req.body.items;
+      if (!Array.isArray(bodyItems) || bodyItems.length === 0)
+        return res.status(400).json({ message: 'No items to order' });
+
+      const productIds = bodyItems.map((i) => i.productId).filter(Boolean);
+      const products   = await Product.findAll({ where: { id: productIds } });
+      const productMap = Object.fromEntries(products.map((p) => [p.id, p]));
+
+      var items = bodyItems
+        .filter((i) => productMap[i.productId])
+        .map((i) => {
+          const p = productMap[i.productId];
+          return {
+            productId:   p.id,
+            productName: p.name,
+            unitPrice:   parseFloat(p.price),
+            quantity:    Math.max(1, parseInt(i.quantity) || 1),
+            variant:     i.variant || null,
+          };
+        });
+    } else {
+      var items = cartLines
+        .filter((l) => l.product)
+        .map((l) => ({
           productId:   l.productId,
-          productName: l.product?.name || 'Product',
-          unitPrice:   parseFloat(l.product?.price || 0),
+          productName: l.product.name,
+          unitPrice:   parseFloat(l.product.price),
           quantity:    l.quantity,
           variant:     l.variant,
-        }))
-      : (Array.isArray(bodyItems) ? bodyItems : []);
+        }));
+    }
 
     if (items.length === 0)
-      return res.status(400).json({ message: 'No items to order' });
+      return res.status(400).json({ message: 'No valid items to order' });
 
     const subtotal = items.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
-    const shipping = subtotal >= 150 ? 0 : 12;
+
+    const { threshold } = await getShippingConfig();
+    const shipping = (threshold > 0 && subtotal >= threshold) ? 0 : FLAT_SHIPPING_RATE;
     const total    = subtotal + shipping;
+    const currency = await getCurrencyCode();
 
     const order = await Order.create({
-      userId:  req.user?.id || null,
-      email, fullName, address, city, postalCode,
+      userId, email, fullName, address, city, postalCode,
       country: country || 'Germany', phone: phone || null,
-      subtotal, shipping, total,
+      subtotal, shipping, total, currency,
     });
 
     await OrderItem.bulkCreate(items.map((i) => ({ ...i, orderId: order.id })));
 
-    // Clear cart after successful order
     if (cart) await CartItem.destroy({ where: { cartId: cart.id } });
 
     const full = await Order.findByPk(order.id, {
@@ -61,18 +97,24 @@ const placeOrder = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-// GET /api/orders  — device-id OR authenticated user
+// GET /api/orders  — logged-in user (by userId OR email) or guest (email query)
 const getMyOrders = async (req, res, next) => {
   try {
-    const where = req.user ? { userId: req.user.id } : {};
-    if (!req.user) {
-      // fall back to email query
-      const { email } = req.query;
-      if (!email) return res.json([]);
-      where.email = email;
+    const { Op } = require('sequelize');
+
+    if (req.user) {
+      const orders = await Order.findAll({
+        where: { [Op.or]: [{ userId: req.user.id }, { email: req.user.email }] },
+        include: [{ model: OrderItem, as: 'items' }],
+        order: [['createdAt', 'DESC']],
+      });
+      return res.json(orders);
     }
+
+    const { email } = req.query;
+    if (!email) return res.json([]);
     const orders = await Order.findAll({
-      where,
+      where: { email },
       include: [{ model: OrderItem, as: 'items' }],
       order: [['createdAt', 'DESC']],
     });

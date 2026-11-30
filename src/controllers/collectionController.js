@@ -42,7 +42,7 @@ const create = async (req, res, next) => {
     const { name, note, sortOrder } = req.body;
     if (!name) return res.status(400).json({ message: 'name is required' });
     const slug  = slugify(name);
-    const image = req.imageUrl || null;
+    const image = req.imageUrl || req.body.imageUrl || null;
     const col   = await Collection.create({ name, slug, note, image, sortOrder: Number(sortOrder || 0) });
     res.status(201).json(col);
   } catch (err) { next(err); }
@@ -56,7 +56,7 @@ const update = async (req, res, next) => {
     const { name, note, sortOrder } = req.body;
     const updates = { note, sortOrder };
     if (name) { updates.name = name; updates.slug = slugify(name); }
-    if (req.imageUrl) updates.image = req.imageUrl;
+    if (req.imageUrl || req.body.imageUrl) updates.image = req.imageUrl || req.body.imageUrl;
     await col.update(updates);
     res.json(col);
   } catch (err) { next(err); }
