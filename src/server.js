@@ -95,7 +95,7 @@ const PORT = Number(process.env.PORT) || 4000;
     await sequelize.authenticate();
     console.log('✔ MySQL connected');
 
-    await sequelize.sync(isProd ? {} : { alter: true });
+    await sequelize.sync({}); // Phase A: always use {} — schema changes go through migrations only
     console.log('✔ Database synced');
 
     app.listen(PORT, () => {

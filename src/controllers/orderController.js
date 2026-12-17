@@ -129,7 +129,7 @@ const getMyOrders = async (req, res, next) => {
 // GET /api/admin/orders
 const adminGetAll = async (req, res, next) => {
   try {
-    const { status, page = 1, limit = 20, q } = req.query;
+    const { status, page = 1, limit = 20, q, from, to } = req.query;
     const { Op } = require('sequelize');
     const where = {};
     if (status) where.status = status;
@@ -138,9 +138,34 @@ const adminGetAll = async (req, res, next) => {
       { fullName: { [Op.like]: `%${q}%` } },
     ];
 
+    // Phase A: date-range filter.
+    // Sequelize converts string/Date WHERE values through the local system timezone,
+    // shifting UTC boundaries by the server offset. Sequelize.literal() inside Op.gte/Op.lte
+    // is silently dropped. The reliable fix is to build raw SQL conditions via
+    // Sequelize.where(Sequelize.col(), Op, Sequelize.literal()) which Sequelize serialises
+    // correctly without any type coercion.
+    if (from || to) {
+      const { Sequelize: Seq } = require('sequelize');
+      const dateConditions = [];
+      if (from && /^\d{4}-\d{2}-\d{2}$/.test(from)) {
+        dateConditions.push(
+          Seq.where(Seq.col('Order.createdAt'), Op.gte, Seq.literal(`'${from} 00:00:00'`))
+        );
+      }
+      if (to && /^\d{4}-\d{2}-\d{2}$/.test(to)) {
+        dateConditions.push(
+          Seq.where(Seq.col('Order.createdAt'), Op.lte, Seq.literal(`'${to} 23:59:59'`))
+        );
+      }
+      if (dateConditions.length > 0) {
+        where[Op.and] = (where[Op.and] || []).concat(dateConditions);
+      }
+    }
+
     const offset = (Number(page) - 1) * Number(limit);
     const { count, rows } = await Order.findAndCountAll({
       where,
+      distinct: true,  // prevent double-counting from hasMany include
       include: [{ model: OrderItem, as: 'items' }],
       order: [['createdAt', 'DESC']],
       limit: Number(limit),
@@ -167,8 +192,34 @@ const adminUpdate = async (req, res, next) => {
     const order = await Order.findByPk(req.params.id);
     if (!order) return res.status(404).json({ message: 'Order not found' });
     const { status, notes } = req.body;
-    await order.update({ status: status || order.status, notes: notes || order.notes });
+    await order.update({ status: status || order.status, notes: notes !== undefined ? notes : order.notes });
     res.json(order);
+  } catch (err) { next(err); }
+};
+
+// PUT /api/admin/orders/:id/tracking  — set fulfillment tracking info (Phase A)
+const adminUpdateTracking = async (req, res, next) => {
+  try {
+    const order = await Order.findByPk(req.params.id);
+    if (!order) return res.status(404).json({ message: 'Order not found' });
+
+    const { trackingNumber, trackingCarrier } = req.body;
+
+    // Allow clearing by passing empty string
+    const updates = {};
+    if (trackingNumber !== undefined) updates.trackingNumber  = trackingNumber  || null;
+    if (trackingCarrier !== undefined) updates.trackingCarrier = trackingCarrier || null;
+
+    if (Object.keys(updates).length === 0)
+      return res.status(400).json({ message: 'trackingNumber or trackingCarrier is required' });
+
+    await order.update(updates);
+
+    // Return the full order so the UI can refresh without a second request
+    const full = await Order.findByPk(order.id, {
+      include: [{ model: OrderItem, as: 'items' }],
+    });
+    res.json(full);
   } catch (err) { next(err); }
 };
 
@@ -182,4 +233,4 @@ const adminDelete = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-module.exports = { placeOrder, getMyOrders, adminGetAll, adminGetOne, adminUpdate, adminDelete };
+module.exports = { placeOrder, getMyOrders, adminGetAll, adminGetOne, adminUpdate, adminUpdateTracking, adminDelete };

@@ -60,6 +60,11 @@ const Product = sequelize.define('Product', {
   finish:            { type: DataTypes.STRING(200), allowNull: true },
   care:              { type: DataTypes.TEXT, allowNull: true },
   badge:             { type: DataTypes.STRING(50), allowNull: true },
+  /* ── Phase A additions ── */
+  sku:               { type: DataTypes.STRING(100), allowNull: true },
+  metaTitle:         { type: DataTypes.STRING(200), allowNull: true },
+  metaDescription:   { type: DataTypes.STRING(400), allowNull: true },
+  /* ── end Phase A ── */
   rating:            { type: DataTypes.DECIMAL(2, 1), defaultValue: 5.0 },
   reviewCount:       { type: DataTypes.INTEGER, defaultValue: 0 },
   featured:          { type: DataTypes.BOOLEAN, defaultValue: false },
@@ -149,7 +154,11 @@ const Order = sequelize.define('Order', {
   total:      { type: DataTypes.DECIMAL(10, 2), allowNull: false },
   currency:   { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'USD' },
   status:     { type: DataTypes.ENUM('pending', 'confirmed', 'shipped', 'delivered', 'cancelled'), defaultValue: 'pending' },
-  notes:      { type: DataTypes.TEXT, allowNull: true },
+  notes:          { type: DataTypes.TEXT, allowNull: true },
+  /* ── Phase A additions ── */
+  trackingNumber:  { type: DataTypes.STRING(100), allowNull: true },
+  trackingCarrier: { type: DataTypes.STRING(80),  allowNull: true },
+  /* ── end Phase A ── */
 }, { tableName: 'orders' });
 
 const OrderItem = sequelize.define('OrderItem', {
