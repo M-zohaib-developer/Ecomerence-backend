@@ -1,4 +1,5 @@
 const { HomepageSection, Category, Collection, Product, ProductImage } = require('../models');
+const { SECTION_KEY: FEATURED_KEY, normalizeFeaturedConfig } = require('../utils/featuredCollections');
 
 const includeAssoc = [
   { model: Category, as: 'category', attributes: ['id', 'name', 'slug', 'image'] },
@@ -93,6 +94,7 @@ const create = async (req, res, next) => {
   try {
     const { sectionKey, title, type, categoryId, collectionId, filterBadge, filterFeatured, maxProducts, enabled, sortOrder, config } = req.body;
     if (!sectionKey || !title) return res.status(400).json({ message: 'sectionKey and title required' });
+    const cleanConfig = sectionKey === FEATURED_KEY ? normalizeFeaturedConfig(config || {}) : (config || null);
 
     const section = await HomepageSection.create({
       sectionKey, title, type: type || 'category_products',
@@ -103,7 +105,7 @@ const create = async (req, res, next) => {
       maxProducts: Number(maxProducts || 12),
       enabled: enabled !== false && enabled !== 'false',
       sortOrder: Number(sortOrder || 0),
-      config: config || null,
+      config: cleanConfig,
     });
     res.status(201).json(section);
   } catch (err) { next(err); }
@@ -120,6 +122,8 @@ const update = async (req, res, next) => {
     fields.forEach((f) => { if (req.body[f] !== undefined) updates[f] = req.body[f]; });
     if (updates.enabled !== undefined) updates.enabled = updates.enabled !== false && updates.enabled !== 'false';
     if (updates.filterFeatured !== undefined) updates.filterFeatured = updates.filterFeatured === true || updates.filterFeatured === 'true' || null;
+    const key = updates.sectionKey ?? section.sectionKey;
+    if (key === FEATURED_KEY && updates.config !== undefined) updates.config = normalizeFeaturedConfig(updates.config);
 
     await section.update(updates);
     res.json(section);
@@ -144,6 +148,13 @@ const reorder = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
+// POST /api/admin/homepage-sections/upload-image (multipart field "image")
+// Saves one image for a section's config (e.g. a collection card) and returns its URL.
+const uploadImage = async (req, res) => {
+  if (!req.imageUrl) return res.status(400).json({ message: 'Choose an image file to upload' });
+  res.status(201).json({ url: req.imageUrl });
+};
+
 // DELETE /api/admin/homepage-sections/:id
 const remove = async (req, res, next) => {
   try {
@@ -154,4 +165,4 @@ const remove = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-module.exports = { getPublic, adminGetAll, create, update, reorder, remove };
+module.exports = { getPublic, adminGetAll, create, update, reorder, remove, uploadImage };

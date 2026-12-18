@@ -145,21 +145,41 @@ const Order = sequelize.define('Order', {
   email:      { type: DataTypes.STRING(255), allowNull: false, validate: { isEmail: true } },
   fullName:   { type: DataTypes.STRING(160), allowNull: false },
   address:    { type: DataTypes.STRING(300), allowNull: false },
+  apartment:  { type: DataTypes.STRING(200), allowNull: true },             // Phase C
   city:       { type: DataTypes.STRING(120), allowNull: false },
   postalCode: { type: DataTypes.STRING(20),  allowNull: false },
   country:    { type: DataTypes.STRING(80),  allowNull: false, defaultValue: 'Germany' },
   phone:      { type: DataTypes.STRING(40),  allowNull: true },
   subtotal:   { type: DataTypes.DECIMAL(10, 2), allowNull: false },
   shipping:   { type: DataTypes.DECIMAL(10, 2), allowNull: false, defaultValue: 0 },
+  shippingMethod: { type: DataTypes.STRING(40), allowNull: false, defaultValue: 'standard' },  // Phase C
   total:      { type: DataTypes.DECIMAL(10, 2), allowNull: false },
   currency:   { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'USD' },
+  /* ── Phase C: payment + billing ── */
+  paymentMethod: { type: DataTypes.STRING(30), allowNull: false, defaultValue: 'cod' },   // 'cod' | 'bank_transfer'
+  paymentStatus: { type: DataTypes.ENUM('unpaid', 'paid', 'refunded'), allowNull: false, defaultValue: 'unpaid' },
+  // null = same as the shipping address; otherwise { fullName, address, apartment, city, postalCode, country, phone }
+  billingAddress: {
+    type: DataTypes.TEXT,
+    allowNull: true,
+    get() {
+      const raw = this.getDataValue('billingAddress');
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    },
+    set(v) { this.setDataValue('billingAddress', v ? JSON.stringify(v) : null); },
+  },
   status:     { type: DataTypes.ENUM('pending', 'confirmed', 'shipped', 'delivered', 'cancelled'), defaultValue: 'pending' },
   notes:          { type: DataTypes.TEXT, allowNull: true },
   /* ── Phase A additions ── */
   trackingNumber:  { type: DataTypes.STRING(100), allowNull: true },
   trackingCarrier: { type: DataTypes.STRING(80),  allowNull: true },
   /* ── end Phase A ── */
-}, { tableName: 'orders' });
+}, {
+  tableName: 'orders',
+  // Phase B: "delete" archives the order (sets deletedAt) instead of erasing it.
+  paranoid: true,
+});
 
 const OrderItem = sequelize.define('OrderItem', {
   id:          { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
@@ -170,6 +190,17 @@ const OrderItem = sequelize.define('OrderItem', {
   quantity:    { type: DataTypes.INTEGER, allowNull: false, defaultValue: 1 },
   variant:     { type: DataTypes.STRING(120), allowNull: true },
 }, { tableName: 'order_items' });
+
+// Phase B: one row per status change, so the full order timeline is kept.
+const ORDER_STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+const OrderStatusEvent = sequelize.define('OrderStatusEvent', {
+  id:        { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
+  orderId:   { type: DataTypes.UUID, allowNull: false, references: { model: 'orders', key: 'id', onDelete: 'CASCADE' } },
+  status:    { type: DataTypes.ENUM(...ORDER_STATUSES), allowNull: false },
+  changedBy: { type: DataTypes.STRING(255), allowNull: true },   // 'customer' or the admin's email
+  // Millisecond precision: events made within the same second still sort in order.
+  createdAt: { type: DataTypes.DATE(3), allowNull: false },
+}, { tableName: 'order_status_events', updatedAt: false });
 
 /* ════════════════════════════════════════════════
    NEWSLETTER
@@ -268,6 +299,8 @@ Product.hasMany(CartItem, { foreignKey: 'productId', as: 'cartItems' });
 Order.hasMany(OrderItem, { foreignKey: 'orderId', as: 'items' });
 OrderItem.belongsTo(Order, { foreignKey: 'orderId', as: 'order' });
 OrderItem.belongsTo(Product, { foreignKey: 'productId', as: 'product' });
+Order.hasMany(OrderStatusEvent, { foreignKey: 'orderId', as: 'statusEvents' });
+OrderStatusEvent.belongsTo(Order, { foreignKey: 'orderId', as: 'order' });
 
 // Wishlist
 WishlistItem.belongsTo(Product, { foreignKey: 'productId', as: 'product' });
@@ -275,6 +308,21 @@ WishlistItem.belongsTo(Product, { foreignKey: 'productId', as: 'product' });
 // HomepageSection → Category / Collection
 HomepageSection.belongsTo(Category, { foreignKey: 'categoryId', as: 'category' });
 HomepageSection.belongsTo(Collection, { foreignKey: 'collectionId', as: 'collection' });
+
+/* Safety net: a category is never deleted while products use it.
+   products.categoryId is ON DELETE CASCADE in the database, so deleting a
+   category directly would also delete its products, images and reviews.
+   The admin controller already refuses (or moves products first); this hook
+   catches any other code path. No schema change. */
+Category.addHook('beforeBulkDestroy', (options) => { options.individualHooks = true; });
+Category.addHook('beforeDestroy', async (category, options) => {
+  const n = await Product.count({ where: { categoryId: category.id }, transaction: options.transaction });
+  if (n > 0) {
+    const err = new Error(`"${category.name}" still has ${n} product${n === 1 ? '' : 's'}. Move them to another category before deleting it.`);
+    err.status = 409;
+    throw err;
+  }
+});
 
 module.exports = {
   sequelize,
@@ -289,6 +337,8 @@ module.exports = {
   WishlistItem,
   Order,
   OrderItem,
+  OrderStatusEvent,
+  ORDER_STATUSES,
   NewsletterSubscriber,
   PageContent,
   ContactMessage,

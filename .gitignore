@@ -6,3 +6,6 @@ src/uploads/*.jpeg
 src/uploads/*.png
 src/uploads/*.webp
 src/uploads/*.gif
+
+# production secrets — never commit
+.env.production

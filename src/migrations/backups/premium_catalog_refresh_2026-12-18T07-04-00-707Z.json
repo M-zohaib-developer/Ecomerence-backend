@@ -1,0 +1,221 @@
+{
+  "createdAt": "2026-12-18T07:04:00.707Z",
+  "db": "freelancer_hub",
+  "productImages": {
+    "updated": [
+      {
+        "id": "f97a8d6c-361f-4890-b205-748548c18f88",
+        "url": "/uploads/library/scissors-sterile-pack.webp"
+      },
+      {
+        "id": "c480c881-c1fb-4618-9323-4ca11dfa2e3f",
+        "url": "/uploads/library/scissors-pile-steel.webp"
+      },
+      {
+        "id": "ede4cc57-515b-4cab-b851-2e9e4f5b3017",
+        "url": "/uploads/library/forceps-sterile-packs.webp"
+      },
+      {
+        "id": "7a844b88-1de2-4a4c-a5a7-0e2683040c17",
+        "url": "/uploads/library/forceps-theatre-blue.webp"
+      },
+      {
+        "id": "584ab630-2f5a-4073-993b-ee4adc290f1a",
+        "url": "/uploads/library/forceps-bowl-drape.webp"
+      },
+      {
+        "id": "65b57c39-56af-478a-8805-a4897185b3b6",
+        "url": "/uploads/library/forceps-handover-gloves.webp"
+      },
+      {
+        "id": "a3d3e757-4714-4766-8384-c98b5d5e4e7b",
+        "url": "/uploads/library/forceps-handover-gloves.webp"
+      },
+      {
+        "id": "6fbeba69-57cf-4a10-9625-d9cb418a806a",
+        "url": "/uploads/library/forceps-sterile-packs.webp"
+      },
+      {
+        "id": "b2054d34-c53e-4db5-bd73-791fadcfa828",
+        "url": "/uploads/library/forceps-theatre-blue.webp"
+      },
+      {
+        "id": "7d7db5ab-671f-4cea-9f4b-0e59949186ff",
+        "url": "/uploads/library/forceps-bowl-drape.webp"
+      },
+      {
+        "id": "0bc7e437-5d52-4cfa-99fe-93373bcca916",
+        "url": "/uploads/library/forceps-handover-gloves.webp"
+      },
+      {
+        "id": "8d134a2b-dd28-4999-91e6-0296dae90029",
+        "url": "/uploads/library/forceps-handover-gloves.webp"
+      },
+      {
+        "id": "567af924-4cf4-4091-94c4-202f78cdada1",
+        "url": "/uploads/library/forceps-sterile-packs.webp"
+      },
+      {
+        "id": "2d2febb4-7782-4d7b-9ef4-b41d36c5b4f0",
+        "url": "/uploads/library/forceps-handover-gloves.webp"
+      },
+      {
+        "id": "5e743a98-6ba1-41af-862b-6f65119f4abc",
+        "url": "/uploads/library/forceps-sterile-packs.webp"
+      },
+      {
+        "id": "fc954f42-5174-4788-b087-f37ab5099f4e",
+        "url": "/uploads/library/instrument-set-case.webp"
+      },
+      {
+        "id": "157252c0-688d-4cfd-8cd1-a6dad4dc8d9d",
+        "url": "/uploads/library/forceps-on-drape.webp"
+      },
+      {
+        "id": "a2c3906a-98f3-40e9-8d00-72c444bde0ea",
+        "url": "/uploads/library/instrument-tray-white.webp"
+      },
+      {
+        "id": "77fa5909-555d-4aff-b3a3-543e62969a31",
+        "url": "/uploads/library/scissors-sterile-pack.webp"
+      },
+      {
+        "id": "e23f0f29-be5f-4434-a32d-19aba1b07e54",
+        "url": "/uploads/library/forceps-bowl-drape.webp"
+      },
+      {
+        "id": "cc6b32f2-c8c8-46e9-8a95-77617441f0b1",
+        "url": "/uploads/library/instrument-tray-blue.webp"
+      },
+      {
+        "id": "daa67e3e-fa08-40d3-8ce8-c99b1e176267",
+        "url": "/uploads/library/forceps-on-drape.webp"
+      },
+      {
+        "id": "5982719c-7111-40b7-9323-be729b71fe7b",
+        "url": "/uploads/library/instrument-set-case.webp"
+      },
+      {
+        "id": "45137022-0c1c-4840-b8d1-aff79de65c54",
+        "url": "/uploads/library/mirror-probe-gloved.webp"
+      }
+    ],
+    "inserted": [
+      "33ad5003-9888-47d0-b5c7-c0f3841d7742",
+      "a276d51e-437a-4901-825c-4b4c2387867c",
+      "a8afd5e7-50d2-4fc8-a6c2-8d9f4e503cd5",
+      "96acf429-1c1f-439a-be62-fda3a328ddf4",
+      "fb5abdce-32da-4526-a374-d137f290405e",
+      "59805708-df1d-4073-b929-a5fc25f5caaf",
+      "3f9896bb-f130-4ffa-a5bb-a275d150accf",
+      "39e54048-a62b-4d81-b51f-052455933216",
+      "435af89a-6114-4ac8-a2f6-c848bcb227e0",
+      "68c35ed0-9ad6-4d1c-b009-ffac1234c67c",
+      "1d46272a-fe2e-433d-ab18-1dd1135f252c",
+      "558f6337-c330-45dc-9a37-16ef38210eae",
+      "3bde8f94-e623-42c7-84fb-19d4259bb7e4",
+      "c753ab37-efcf-45c9-a922-655a77bdc5e6",
+      "8ee254f9-3780-4a2d-b7f0-e695b485f1ac",
+      "c3bfcfe7-39f5-4c89-a0b3-8859383c93b1",
+      "f8caecfd-9706-4647-bcb0-339ca69c7429",
+      "072919de-3c2e-4332-9cba-359fa793b275",
+      "48618d7a-0b7c-47a3-bb43-78e7c35caecb",
+      "ec64d7c8-89b3-4508-b021-aec0e7432061",
+      "8288bdf4-f00a-479e-804f-8d6ff3cc3d05",
+      "9be5d6ea-d0ec-4015-af56-9860f4c3b298",
+      "18c65253-f658-4eae-bf6f-fa1e69990015",
+      "137e3769-afb5-47aa-aa34-13e4bbf62016",
+      "6f0935e7-1d54-4426-85e9-5a9c08af135a",
+      "3b21586b-ee75-4eaa-817c-2dc10e755f57",
+      "79514198-070e-482c-8a66-7a5fbc8b4422"
+    ]
+  },
+  "categories": [
+    {
+      "id": "5065727c-6183-4f10-9e53-dddf97bb9f75",
+      "image": "/uploads/library/probes-steel-grey.webp"
+    }
+  ],
+  "collections": [
+    {
+      "id": "25967da3-86d1-4d0a-85c5-cc6d54db138a",
+      "image": "/uploads/library/forceps-bowl-drape.webp"
+    },
+    {
+      "id": "eb825042-d92e-42a6-bc2e-6817721b9fe0",
+      "image": "/uploads/library/instrument-tray-box.webp"
+    }
+  ],
+  "pageContents": [
+    {
+      "id": "5d8fb5ac-507f-419d-a3b8-82ace0311020",
+      "value": "/uploads/library/instrument-tray-box.webp"
+    },
+    {
+      "id": "92c8c8e9-abe5-487c-93dd-1782d162da17",
+      "value": "/uploads/library/instrument-set-case.webp"
+    },
+    {
+      "id": "990066dd-faa6-11f1-a420-56f3d534df9d",
+      "value": "/uploads/library/instruments-soak-basin.webp"
+    },
+    {
+      "id": "99006961-faa6-11f1-a420-56f3d534df9d",
+      "value": "/uploads/library/forceps-theatre-blue.webp"
+    },
+    {
+      "id": "9900701f-faa6-11f1-a420-56f3d534df9d",
+      "value": "/uploads/library/instrument-set-case.webp"
+    },
+    {
+      "id": "daff08d4-fa9d-46c7-97e2-4a58becf655d",
+      "value": "/uploads/library/instruments-sterilizer-bench.webp"
+    }
+  ],
+  "homepageSections": [
+    {
+      "id": "4c8a1653-e155-47cd-b7f9-bb535928549f",
+      "config": "{\"eyebrow\":\"Premium Collection\",\"heading\":\"Featured Surgical Collections\",\"description\":\"Explore our premium range of surgical instruments, crafted for precision and reliability.\",\"viewAllLabel\":\"View All\",\"viewAllLink\":\"/collections\",\"cards\":[{\"image\":\"/uploads/library/forceps-bowl-drape.webp\",\"title\":\"General Surgery Instruments\",\"description\":\"Precision tools for everyday surgical procedures.\",\"link\":\"/collections\"},{\"image\":\"/uploads/library/forceps-handover-gloves.webp\",\"title\":\"Micro Surgery Instruments\",\"description\":\"High-precision tools for delicate procedures.\",\"link\":\"/collections\"},{\"image\":\"/uploads/library/forceps-on-drape.webp\",\"title\":\"Orthopedic Surgery Instruments\",\"description\":\"Robust and reliable instrumentation.\",\"link\":\"/collections\"},{\"image\":\"/uploads/library/mirror-probe-gloved.webp\",\"title\":\"Dental Surgery Instruments\",\"description\":\"Excellence in dental surgical tools.\",\"link\":\"/shop\"},{\"image\":\"/uploads/library/forceps-theatre-blue.webp\",\"title\":\"Cardiovascular Instruments\",\"description\":\"Delicate clamps and forceps for vascular procedures.\",\"link\":\"/shop\"},{\"image\":\"/uploads/library/scissors-on-drape.webp\",\"title\":\"Plastic Surgery Instruments\",\"description\":\"Fine, precise tools for reconstructive work.\",\"link\":\"/shop\"},{\"image\":\"/uploads/library/instrument-tray-vertical.webp\",\"title\":\"Gynecology Instruments\",\"description\":\"Complete instrumentation for gynecological care.\",\"link\":\"/shop\"},{\"image\":\"/uploads/library/instrument-tray-blue.webp\",\"title\":\"ENT Instruments\",\"description\":\"Specialised tools for ear, nose and throat procedures.\",\"link\":\"/shop\"}]}"
+    }
+  ],
+  "stock": [
+    {
+      "id": "a5e88e99-d065-4ad1-91f0-ab939ce8d7ee",
+      "stock": 40
+    },
+    {
+      "id": "b4c3ec70-5944-4e55-9f11-2cce6e746662",
+      "stock": 35
+    }
+  ],
+  "status": [
+    {
+      "id": "0afe3883-19ec-4a34-90a5-0d7abc1c2775",
+      "status": "active"
+    },
+    {
+      "id": "350428aa-8c43-45e9-85ad-0ff60f3238af",
+      "status": "active"
+    },
+    {
+      "id": "e19be4da-ec26-4bfb-8b22-ec4ef3143be8",
+      "status": "active"
+    },
+    {
+      "id": "360fbc9f-2b0b-4ff1-a7c5-8d4221c85264",
+      "status": "active"
+    },
+    {
+      "id": "e74c8bc6-3b46-4f5f-b9e2-b00145f8febc",
+      "status": "active"
+    },
+    {
+      "id": "db524d6e-b033-4271-8cf6-a735c1f3da36",
+      "status": "active"
+    },
+    {
+      "id": "cb549551-96a2-444e-bc7f-4b1ae8a19e4a",
+      "status": "active"
+    }
+  ]
+}

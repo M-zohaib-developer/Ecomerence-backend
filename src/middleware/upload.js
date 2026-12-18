@@ -18,7 +18,9 @@ const fileFilter = (_req, file, cb) => {
   if (/^image\/(jpeg|jpg|png|gif|webp)$/i.test(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error('Only image files are allowed (jpeg, png, gif, webp)'), false);
+    const err = new Error('Only image files are allowed (jpeg, png, gif, webp)');
+    err.status = 400;
+    cb(err, false);
   }
 };
 
@@ -40,7 +42,7 @@ const processImage = async (file, folder = '') => {
   const outputPath = path.join(dir, filename);
   await sharp(file.buffer)
     .resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 85 })
+    .webp({ quality: 75, effort: 5 })
     .toFile(outputPath);
 
   const relativePath = folder ? `/uploads/${folder}/${filename}` : `/uploads/${filename}`;

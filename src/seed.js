@@ -37,12 +37,12 @@ async function run() {
 
   /* ── Categories ── */
   const catData = [
-    { name: 'Scissors & Shears',    img: 'https://images.unsplash.com/photo-1668453598237-27098d2575ac?w=900&auto=format', sortOrder: 1 },
-    { name: 'Forceps & Clamps',     img: 'https://images.unsplash.com/photo-1771442873038-dda05b6ca447?w=900&auto=format', sortOrder: 2 },
-    { name: 'Retractors',           img: 'https://images.unsplash.com/photo-1728102197400-0648e058fddd?w=900&auto=format', sortOrder: 3 },
-    { name: 'Scalpels & Blades',    img: 'https://images.unsplash.com/photo-1786840084791-dc9d60a75489?w=900&auto=format', sortOrder: 4 },
-    { name: 'Needle Holders',       img: 'https://images.unsplash.com/photo-1688565631957-0306970fdd74?w=900&auto=format', sortOrder: 5 },
-    { name: 'Diagnostic Tools',     img: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=900&auto=format', sortOrder: 6 },
+    { name: 'Scissors & Shears',    img: '/uploads/library/scissors-pile-soft.webp', sortOrder: 1 },
+    { name: 'Forceps & Clamps',     img: '/uploads/library/mirror-probe-gloved.webp', sortOrder: 2 },
+    { name: 'Retractors',           img: '/uploads/library/dental-instruments-white.webp', sortOrder: 3 },
+    { name: 'Scalpels & Blades',    img: '/uploads/library/scalpel-handle-white.webp', sortOrder: 4 },
+    { name: 'Needle Holders',       img: '/uploads/library/forceps-tray-gauze.webp', sortOrder: 5 },
+    { name: 'Diagnostic Tools',     img: '/uploads/library/probes-steel-grey.webp', sortOrder: 6 },
   ];
   const categories = {};
   for (const d of catData) {
@@ -54,11 +54,11 @@ async function run() {
   /* ── Collections ── */
   const colData = [
     { name: 'General Surgery Set', note: 'Essential instruments for general surgical procedures. Precision-crafted from German stainless steel.',
-      img: 'https://images.unsplash.com/photo-1643660527072-47bd5735f721?w=1100&auto=format', sortOrder: 1 },
+      img: '/uploads/library/probes-steel-grey.webp', sortOrder: 1 },
     { name: 'Orthopedic Collection', note: 'Specialized instruments for bone and joint procedures. Built for strength and accuracy.',
-      img: 'https://images.unsplash.com/photo-1727830968495-ea2798aaee35?w=1100&auto=format', sortOrder: 2 },
+      img: '/uploads/library/instrument-tray-blue.webp', sortOrder: 2 },
     { name: 'Microsurgery Kit', note: 'Ultra-fine instruments for delicate procedures requiring magnification and steady precision.',
-      img: 'https://images.unsplash.com/photo-1690306815542-3c0e7b85e996?w=1100&auto=format', sortOrder: 3 },
+      img: '/uploads/library/scissors-tray-row.webp', sortOrder: 3 },
   ];
   const collections = {};
   for (const d of colData) {
@@ -77,8 +77,8 @@ async function run() {
       material: 'AISI 420 German Stainless Steel', dimensions: 'Length: 17 cm', finish: 'Satin / Matte anti-glare', care: 'Autoclave at 134°C. Lubricate hinge after each cycle. Store dry in instrument tray.',
       badge: 'Bestseller', featured: true, stock: 150, sortOrder: 1,
       images: [
-        'https://images.unsplash.com/photo-1514416309827-bfb0cf433a2d?w=1200&auto=format',
-        'https://images.unsplash.com/photo-1668453598237-27098d2575ac?w=1200&auto=format',
+        '/uploads/library/forceps-theatre-hanging.webp',
+        '/uploads/library/scissors-pile-soft.webp',
       ],
       rating: 4.9, reviewCount: 87,
     },
@@ -90,8 +90,8 @@ async function run() {
       material: 'AISI 410 Stainless Steel', dimensions: 'Length: 14 cm', finish: 'Satin finish', care: 'Rinse immediately after use. Autoclave at 134°C. Check ratchet mechanism monthly.',
       badge: 'Bestseller', featured: true, stock: 200, sortOrder: 2,
       images: [
-        'https://images.unsplash.com/photo-1685997179880-6449203a053e?w=1200&auto=format',
-        'https://images.unsplash.com/photo-1771442873038-dda05b6ca447?w=1200&auto=format',
+        '/uploads/library/forceps-theatre-blue.webp',
+        '/uploads/library/mirror-probe-gloved.webp',
       ],
       rating: 4.8, reviewCount: 64,
     },
@@ -103,7 +103,7 @@ async function run() {
       material: 'AISI 420 Stainless Steel', dimensions: 'Length: 16 cm, Spread: 7.5 cm', finish: 'Mirror polish', care: 'Clean prongs thoroughly. Autoclave at 134°C. Oil ratchet mechanism regularly.',
       badge: 'Sale', featured: false, stock: 80, sortOrder: 3,
       images: [
-        'https://images.unsplash.com/photo-1728102197400-0648e058fddd?w=1200&auto=format',
+        '/uploads/library/dental-instruments-white.webp',
       ],
       rating: 4.7, reviewCount: 32,
     },
@@ -115,8 +115,8 @@ async function run() {
       material: 'Stainless Steel Handle, Carbon Steel Blades', dimensions: 'Handle: 12.5 cm', finish: 'Brushed steel handle, polished blade edge', care: 'Dispose blades in sharps container. Handle is autoclavable at 134°C.',
       badge: 'New', featured: true, stock: 300, sortOrder: 4,
       images: [
-        'https://images.unsplash.com/photo-1786840084791-dc9d60a75489?w=1200&auto=format',
-        'https://images.unsplash.com/photo-1643660527072-47bd5735f721?w=1200&auto=format',
+        '/uploads/library/scalpel-handle-white.webp',
+        '/uploads/library/probes-steel-grey.webp',
       ],
       rating: 4.9, reviewCount: 112,
     },
@@ -128,7 +128,7 @@ async function run() {
       material: 'Stainless Steel with Tungsten Carbide Inserts', dimensions: 'Length: 18 cm', finish: 'Gold-plated handles (TC identifier)', care: 'Avoid clamping on wire. Autoclave at 134°C. Replace when TC inserts show wear.',
       badge: null, featured: true, stock: 120, sortOrder: 5,
       images: [
-        'https://images.unsplash.com/photo-1688565631957-0306970fdd74?w=1200&auto=format',
+        '/uploads/library/forceps-tray-gauze.webp',
       ],
       rating: 4.8, reviewCount: 48,
     },
@@ -140,7 +140,7 @@ async function run() {
       material: 'Anodized Aluminium', dimensions: 'Length: 13.5 cm, Ø 1.2 cm', finish: 'Black anodized', care: 'Wipe with alcohol. Replace batteries when dim. Do not autoclave.',
       badge: 'Bestseller', featured: false, stock: 500, sortOrder: 6,
       images: [
-        'https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1200&auto=format',
+        '/uploads/library/probes-steel-grey.webp',
       ],
       rating: 4.6, reviewCount: 156,
     },
@@ -152,7 +152,7 @@ async function run() {
       material: 'AISI 420 Surgical Stainless Steel', dimensions: 'Length: 18 cm', finish: 'Satin anti-glare', care: 'Handle with care — tips are delicate. Autoclave at 134°C.',
       badge: 'Sale', featured: false, stock: 90, sortOrder: 7,
       images: [
-        'https://images.unsplash.com/photo-1727830968636-3a1b507bd601?w=1200&auto=format',
+        '/uploads/library/forceps-on-drape.webp',
       ],
       rating: 4.7, reviewCount: 41,
     },
@@ -164,8 +164,8 @@ async function run() {
       material: 'AISI 420 Stainless Steel', dimensions: 'Length: 12 cm', finish: 'Satin finish', care: 'Clean teeth thoroughly after use. Autoclave at 134°C.',
       badge: 'New', featured: true, stock: 180, sortOrder: 8,
       images: [
-        'https://images.unsplash.com/photo-1690306815542-3c0e7b85e996?w=1200&auto=format',
-        'https://images.unsplash.com/photo-1746842421936-461e16dd8238?w=1200&auto=format',
+        '/uploads/library/scissors-tray-row.webp',
+        '/uploads/library/forceps-sterile-packs.webp',
       ],
       rating: 4.8, reviewCount: 29,
     },
@@ -177,7 +177,7 @@ async function run() {
       material: 'AISI 410 Stainless Steel', dimensions: 'Length: 21.5 cm', finish: 'Mirror polish', care: 'Inspect for burrs before use. Autoclave at 134°C.',
       badge: null, featured: true, stock: 160, sortOrder: 9,
       images: [
-        'https://images.unsplash.com/photo-1643660527076-bc51aa842f7b?w=1200&auto=format',
+        '/uploads/library/instrument-tray-gauze.webp',
       ],
       rating: 4.7, reviewCount: 55,
     },
@@ -189,7 +189,7 @@ async function run() {
       material: 'Stainless Steel with TC Inserts', dimensions: 'Length: 14 cm', finish: 'Gold-plated handles', care: 'Use only with microsurgical needles. Autoclave at 134°C. Handle with extreme care.',
       badge: null, featured: false, stock: 40, sortOrder: 10,
       images: [
-        'https://images.unsplash.com/photo-1526814642650-e274fe637fe7?w=1200&auto=format',
+        '/uploads/library/scissors-pile-steel.webp',
       ],
       rating: 4.9, reviewCount: 18,
     },
@@ -201,7 +201,7 @@ async function run() {
       material: 'AISI 420 Hardened Stainless Steel', dimensions: 'Length: 18 cm, Jaw: 4 mm', finish: 'Satin finish', care: 'Clean jaws immediately. Autoclave at 134°C. Check jaw alignment regularly.',
       badge: 'New', featured: false, stock: 35, sortOrder: 11,
       images: [
-        'https://images.unsplash.com/photo-1685997178488-704476a80ef2?w=1200&auto=format',
+        '/uploads/library/forceps-handover-gloves.webp',
       ],
       rating: 4.6, reviewCount: 14,
     },
@@ -213,7 +213,7 @@ async function run() {
       material: 'Stainless Steel Chest Piece, PVC-Free Tubing', dimensions: 'Tube Length: 69 cm', finish: 'Polished stainless', care: 'Wipe with alcohol after each patient. Do not immerse in liquid. Store flat or hanging.',
       badge: null, featured: false, stock: 70, sortOrder: 12,
       images: [
-        'https://images.unsplash.com/photo-1763070282903-cbe9922ab7ab?w=1200&auto=format',
+        '/uploads/library/instrument-set-case.webp',
       ],
       rating: 4.5, reviewCount: 38,
     },
@@ -267,29 +267,29 @@ async function run() {
     { page: 'home', section: 'hero', key: 'subtitle',  value: 'Surgical instruments crafted from premium German stainless steel — precision-ground, rigorously tested, trusted by surgeons worldwide.', type: 'text', sortOrder: 4 },
     { page: 'home', section: 'hero', key: 'cta1',      value: 'Shop Instruments', type: 'text', sortOrder: 5 },
     { page: 'home', section: 'hero', key: 'cta2',      value: 'Our Quality', type: 'text', sortOrder: 6 },
-    { page: 'home', section: 'hero', key: 'image',     value: 'https://images.unsplash.com/photo-1643660527072-47bd5735f721?w=1920&auto=format', type: 'image', sortOrder: 7 },
+    { page: 'home', section: 'hero', key: 'image',     value: '/uploads/library/probes-steel-grey.webp', type: 'image', sortOrder: 7 },
 
     // HOME — Craft Story
     { page: 'home', section: 'craftStory', key: 'eyebrow',   value: 'Our Quality', type: 'text', sortOrder: 1 },
     { page: 'home', section: 'craftStory', key: 'title',     value: 'Precision made, for precision work.', type: 'text', sortOrder: 2 },
     { page: 'home', section: 'craftStory', key: 'body',      value: 'Every SurgiPro instrument begins as premium German stainless steel, forged and precision-ground by experienced craftsmen. Each piece undergoes rigorous quality inspection — hardness testing, jaw alignment verification, and functional testing — before it earns our mark. We believe surgeons deserve instruments as dedicated as they are.', type: 'text', sortOrder: 3 },
-    { page: 'home', section: 'craftStory', key: 'image',     value: 'https://images.unsplash.com/photo-1688565631957-0306970fdd74?w=1000&auto=format', type: 'image', sortOrder: 4 },
-    { page: 'home', section: 'craftStory', key: 'floatImage',value: 'https://images.unsplash.com/photo-1668453598237-27098d2575ac?w=600&auto=format', type: 'image', sortOrder: 5 },
+    { page: 'home', section: 'craftStory', key: 'image',     value: '/uploads/library/forceps-tray-gauze.webp', type: 'image', sortOrder: 4 },
+    { page: 'home', section: 'craftStory', key: 'floatImage',value: '/uploads/library/scissors-pile-soft.webp', type: 'image', sortOrder: 5 },
     { page: 'home', section: 'craftStory', key: 'cta',       value: 'Inside Our Process', type: 'text', sortOrder: 6 },
 
     // HOME — Process steps
     { page: 'home', section: 'process', key: 'step01_number', value: '01', type: 'text', sortOrder: 1 },
     { page: 'home', section: 'process', key: 'step01_title',  value: 'Material Selection', type: 'text', sortOrder: 2 },
     { page: 'home', section: 'process', key: 'step01_text',   value: 'Only certified medical-grade stainless steel alloys pass our intake inspection for hardness, corrosion resistance and grain structure.', type: 'text', sortOrder: 3 },
-    { page: 'home', section: 'process', key: 'step01_image',  value: 'https://images.unsplash.com/photo-1727830968495-ea2798aaee35?w=1000&auto=format', type: 'image', sortOrder: 4 },
+    { page: 'home', section: 'process', key: 'step01_image',  value: '/uploads/library/instrument-tray-blue.webp', type: 'image', sortOrder: 4 },
     { page: 'home', section: 'process', key: 'step02_number', value: '02', type: 'text', sortOrder: 5 },
     { page: 'home', section: 'process', key: 'step02_title',  value: 'Forging & Grinding', type: 'text', sortOrder: 6 },
     { page: 'home', section: 'process', key: 'step02_text',   value: 'Drop-forged blanks are CNC-ground to exact tolerances, then hand-finished to remove micro-burrs invisible to the naked eye.', type: 'text', sortOrder: 7 },
-    { page: 'home', section: 'process', key: 'step02_image',  value: 'https://images.unsplash.com/photo-1685997178488-704476a80ef2?w=1000&auto=format', type: 'image', sortOrder: 8 },
+    { page: 'home', section: 'process', key: 'step02_image',  value: '/uploads/library/forceps-handover-gloves.webp', type: 'image', sortOrder: 8 },
     { page: 'home', section: 'process', key: 'step03_number', value: '03', type: 'text', sortOrder: 9 },
     { page: 'home', section: 'process', key: 'step03_title',  value: 'Quality Assurance', type: 'text', sortOrder: 10 },
     { page: 'home', section: 'process', key: 'step03_text',   value: 'Every instrument is individually tested for hardness, jaw alignment, cutting edge, and autoclave resistance before packaging.', type: 'text', sortOrder: 11 },
-    { page: 'home', section: 'process', key: 'step03_image',  value: 'https://images.unsplash.com/photo-1518015272815-38d797b67619?w=1000&auto=format', type: 'image', sortOrder: 12 },
+    { page: 'home', section: 'process', key: 'step03_image',  value: '/uploads/library/instrument-tray-box.webp', type: 'image', sortOrder: 12 },
 
     // HOME — Testimonials
     { page: 'home', section: 'testimonial_1', key: 'quote',    value: 'We switched our entire department to SurgiPro instruments last year. The consistency and edge retention are outstanding.', type: 'text', sortOrder: 1 },
@@ -325,13 +325,13 @@ async function run() {
     // ABOUT — Pillars
     { page: 'about', section: 'pillar_1', key: 'title', value: 'Medical-Grade Steel', type: 'text', sortOrder: 1 },
     { page: 'about', section: 'pillar_1', key: 'text',  value: 'Every instrument is forged from certified AISI 420 German stainless steel for superior hardness and corrosion resistance.', type: 'text', sortOrder: 2 },
-    { page: 'about', section: 'pillar_1', key: 'image', value: 'https://images.unsplash.com/photo-1727830968495-ea2798aaee35?w=900&auto=format', type: 'image', sortOrder: 3 },
+    { page: 'about', section: 'pillar_1', key: 'image', value: '/uploads/library/instrument-tray-blue.webp', type: 'image', sortOrder: 3 },
     { page: 'about', section: 'pillar_2', key: 'title', value: 'Precision Crafted', type: 'text', sortOrder: 1 },
     { page: 'about', section: 'pillar_2', key: 'text',  value: 'A team of skilled craftsmen forges, grinds, and finishes every instrument in our facility.', type: 'text', sortOrder: 2 },
-    { page: 'about', section: 'pillar_2', key: 'image', value: 'https://images.unsplash.com/photo-1685997179880-6449203a053e?w=900&auto=format', type: 'image', sortOrder: 3 },
+    { page: 'about', section: 'pillar_2', key: 'image', value: '/uploads/library/forceps-theatre-blue.webp', type: 'image', sortOrder: 3 },
     { page: 'about', section: 'pillar_3', key: 'title', value: 'Built to Last', type: 'text', sortOrder: 1 },
     { page: 'about', section: 'pillar_3', key: 'text',  value: 'Rigorous quality testing and lifetime warranty — because surgical instruments must never fail.', type: 'text', sortOrder: 2 },
-    { page: 'about', section: 'pillar_3', key: 'image', value: 'https://images.unsplash.com/photo-1526814642650-e274fe637fe7?w=900&auto=format', type: 'image', sortOrder: 3 },
+    { page: 'about', section: 'pillar_3', key: 'image', value: '/uploads/library/scissors-pile-steel.webp', type: 'image', sortOrder: 3 },
 
     // ABOUT — Stats
     { page: 'about', section: 'stats', key: 'stat1_number', value: '40+', type: 'text', sortOrder: 1 },
@@ -371,7 +371,7 @@ async function run() {
     { page: 'craftsmanship', section: 'step_06', key: 'text',   value: 'Every instrument is tested individually — jaw alignment, cutting performance, ratchet reliability, and autoclave endurance. Only then does it earn the SurgiPro mark.', type: 'text', sortOrder: 3 },
 
     // CRAFTSMANSHIP — Workshop/Facility
-    { page: 'craftsmanship', section: 'workshop', key: 'image',    value: 'https://images.unsplash.com/photo-1746842421936-461e16dd8238?w=1100&auto=format', type: 'image', sortOrder: 1 },
+    { page: 'craftsmanship', section: 'workshop', key: 'image',    value: '/uploads/library/forceps-sterile-packs.webp', type: 'image', sortOrder: 1 },
     { page: 'craftsmanship', section: 'workshop', key: 'eyebrow',  value: 'Our Facility', type: 'text', sortOrder: 2 },
     { page: 'craftsmanship', section: 'workshop', key: 'title',    value: 'Visit our manufacturing facility.', type: 'text', sortOrder: 3 },
     { page: 'craftsmanship', section: 'workshop', key: 'text',     value: 'We welcome healthcare professionals and distributors to tour our facility. See the forging, grinding, and quality testing processes firsthand. Schedule a visit — we are proud of every step.', type: 'text', sortOrder: 4 },
@@ -384,7 +384,7 @@ async function run() {
     { page: 'contact', section: 'info', key: 'address',  value: 'Industrial Area, Sialkot 51310, Pakistan', type: 'text', sortOrder: 1 },
     { page: 'contact', section: 'info', key: 'email',    value: 'info@surgipro.com', type: 'text', sortOrder: 2 },
     { page: 'contact', section: 'info', key: 'phone',    value: '+92 52 123 4567', type: 'text', sortOrder: 3 },
-    { page: 'contact', section: 'info', key: 'mapImage', value: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800&auto=format', type: 'image', sortOrder: 4 },
+    { page: 'contact', section: 'info', key: 'mapImage', value: '/uploads/library/probes-steel-grey.webp', type: 'image', sortOrder: 4 },
 
     // FAQ
     { page: 'faq', section: 'hero', key: 'eyebrow',  value: 'Questions', type: 'text', sortOrder: 1 },
@@ -479,14 +479,14 @@ async function run() {
     { page: 'home', section: 'testimonials', key: 'subtitle', value: 'Hear from the surgeons who choose SurgiPro for critical procedures.', type: 'text', sortOrder: 3 },
 
     // SHOP — Hero image
-    { page: 'shop', section: 'hero', key: 'image', value: 'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1600&auto=format&fit=crop&q=80', type: 'image', sortOrder: 3 },
+    { page: 'shop', section: 'hero', key: 'image', value: '/uploads/library/forceps-sterile-packs.webp', type: 'image', sortOrder: 3 },
 
     // GLOBAL — Topbar
     { page: 'global', section: 'topbar', key: 'phone',         value: '+92 52 123 4567', type: 'text', sortOrder: 1 },
     { page: 'global', section: 'topbar', key: 'shippingShort', value: 'Free worldwide shipping $500+', type: 'text', sortOrder: 2 },
 
     // GLOBAL — Mega menu
-    { page: 'global', section: 'megaMenu', key: 'featuredImage',    value: 'https://images.unsplash.com/photo-1631815587646-b85a1bb027e1?w=800&auto=format&fit=crop&q=80', type: 'image', sortOrder: 1 },
+    { page: 'global', section: 'megaMenu', key: 'featuredImage',    value: '/uploads/library/forceps-handover-gloves.webp', type: 'image', sortOrder: 1 },
     { page: 'global', section: 'megaMenu', key: 'featuredAlt',      value: 'Featured collection', type: 'text', sortOrder: 2 },
     { page: 'global', section: 'megaMenu', key: 'featuredEyebrow',  value: 'Featured', type: 'text', sortOrder: 3 },
     { page: 'global', section: 'megaMenu', key: 'featuredTitle',    value: 'General Surgery Collection', type: 'text', sortOrder: 4 },
@@ -509,13 +509,13 @@ async function run() {
     { page: 'global', section: 'socials', key: 'youtube_url',   value: '#', type: 'text', sortOrder: 4 },
 
     // Gallery images for home page
-    { page: 'home', section: 'gallery_1', key: 'image', value: 'https://images.unsplash.com/photo-1688565631957-0306970fdd74?w=600&auto=format', type: 'image', sortOrder: 1 },
+    { page: 'home', section: 'gallery_1', key: 'image', value: '/uploads/library/forceps-tray-gauze.webp', type: 'image', sortOrder: 1 },
     { page: 'home', section: 'gallery_1', key: 'alt',   value: 'Surgical instruments on sterile tray', type: 'text', sortOrder: 2 },
-    { page: 'home', section: 'gallery_2', key: 'image', value: 'https://images.unsplash.com/photo-1690306815542-3c0e7b85e996?w=600&auto=format', type: 'image', sortOrder: 1 },
+    { page: 'home', section: 'gallery_2', key: 'image', value: '/uploads/library/scissors-tray-row.webp', type: 'image', sortOrder: 1 },
     { page: 'home', section: 'gallery_2', key: 'alt',   value: 'Precision forceps close-up', type: 'text', sortOrder: 2 },
-    { page: 'home', section: 'gallery_3', key: 'image', value: 'https://images.unsplash.com/photo-1668453598237-27098d2575ac?w=600&auto=format', type: 'image', sortOrder: 1 },
+    { page: 'home', section: 'gallery_3', key: 'image', value: '/uploads/library/scissors-pile-soft.webp', type: 'image', sortOrder: 1 },
     { page: 'home', section: 'gallery_3', key: 'alt',   value: 'Scissors and clamps arrangement', type: 'text', sortOrder: 2 },
-    { page: 'home', section: 'gallery_4', key: 'image', value: 'https://images.unsplash.com/photo-1786840084791-dc9d60a75489?w=600&auto=format', type: 'image', sortOrder: 1 },
+    { page: 'home', section: 'gallery_4', key: 'image', value: '/uploads/library/scalpel-handle-white.webp', type: 'image', sortOrder: 1 },
     { page: 'home', section: 'gallery_4', key: 'alt',   value: 'Scalpel handles and blades', type: 'text', sortOrder: 2 },
   ];
 

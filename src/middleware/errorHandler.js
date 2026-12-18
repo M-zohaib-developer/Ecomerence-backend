@@ -16,6 +16,10 @@ module.exports = (err, req, res, next) => {
     return res.status(400).json({ message: err.errors.map((e) => e.message).join('; ') });
   }
   if (err.name === 'SequelizeForeignKeyConstraintError') {
+    // 1451: a delete/update blocked because other rows still point at this one
+    if (err.parent?.errno === 1451 || err.original?.errno === 1451) {
+      return res.status(409).json({ message: 'This item is still used elsewhere (for example in a cart, wishlist or order), so it cannot be deleted.' });
+    }
     return res.status(400).json({ message: 'Related record not found — check the linked id.' });
   }
 

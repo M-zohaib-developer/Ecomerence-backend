@@ -51,9 +51,10 @@ const getAll = async (req, res, next) => {
       { model: Collection, as: 'collection', attributes: ['name', 'slug'] },
     ];
 
-    // Category filter via JOIN
-    if (category) include[1].where = { name: category };
-    if (collection) include[2].where = { name: collection };
+    // Category / collection filter via JOIN — accepts the display name or the slug
+    // (header links use slugs; older links use names).
+    if (category)   include[1].where = { [Op.or]: [{ name: category },   { slug: category }] };
+    if (collection) include[2].where = { [Op.or]: [{ name: collection }, { slug: collection }] };
 
     let order = [['sortOrder', 'ASC']];
     if (sort === 'price-asc')  order = [['price', 'ASC']];
@@ -123,6 +124,8 @@ const adminGetAll = async (req, res, next) => {
     const offset = (Number(page) - 1) * Number(limit);
     const { count, rows } = await Product.findAndCountAll({
       where,
+      distinct: true,   // count products, not product × image rows (fixes admin pagination)
+      col: 'id',
       include: [
         { model: ProductImage, as: 'images' },
         { model: Category, as: 'category' },

@@ -51,23 +51,24 @@ router.delete('/products/:id/images/:imageId',                             pc.re
 router.put('/products/:id/images/:imageId',                                pc.updateImage);
 
 /* ── Categories ── */
-router.get('/categories',        cc.getAll);
+router.get('/categories',        cc.adminGetAll);   // + product counts and homepage usage
 router.post('/categories',       ...upload.single('image', 'categories'), cc.create);
 router.put('/categories/:id',    ...upload.single('image', 'categories'), cc.update);
-router.delete('/categories/:id', cc.remove);
+router.delete('/categories/:id', cc.remove);        // ?moveTo=<id>; refused while products use it
 
 /* ── Collections ── */
-router.get('/collections',        colC.getAll);
+router.get('/collections',        colC.adminGetAll); // + product counts and homepage usage
 router.post('/collections',       ...upload.single('image', 'collections'), colC.create);
 router.put('/collections/:id',    ...upload.single('image', 'collections'), colC.update);
-router.delete('/collections/:id', colC.remove);
+router.delete('/collections/:id', colC.remove);    // ?moveTo=<id>; products are kept (unlinked)
 
 /* ── Orders ── */
 router.get('/orders',                oc.adminGetAll);
 router.get('/orders/:id',            oc.adminGetOne);
 router.put('/orders/:id',            oc.adminUpdate);
 router.put('/orders/:id/tracking',   oc.adminUpdateTracking);   // Phase A
-router.delete('/orders/:id',         oc.adminDelete);
+router.delete('/orders/:id',         oc.adminDelete);     // archives (soft delete)
+router.post('/orders/:id/restore',   oc.adminRestore);    // Phase B
 
 /* ── Reviews ── */
 router.get('/reviews',        rc.adminGetAll);
@@ -99,6 +100,7 @@ router.delete('/store-settings/:key', ss.remove);
 router.get('/homepage-sections',          hs.adminGetAll);
 router.post('/homepage-sections',         hs.create);
 router.put('/homepage-sections/reorder',  hs.reorder);
+router.post('/homepage-sections/upload-image', ...upload.single('image', 'content'), hs.uploadImage);
 router.put('/homepage-sections/:id',      hs.update);
 router.delete('/homepage-sections/:id',   hs.remove);
 

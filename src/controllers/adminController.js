@@ -126,7 +126,7 @@ const dashboard = async (req, res, next) => {
          COALESCE(SUM(total) / NULLIF(COUNT(*), 0), 0)  AS aov,
          COUNT(*)                                        AS eligibleOrders
        FROM orders
-       WHERE status IN ('confirmed','shipped','delivered')
+       WHERE status IN ('confirmed','shipped','delivered') AND deletedAt IS NULL
        ${fromStr ? "AND createdAt >= '" + fromStr + "'" : ''}
        ${toStr   ? "AND createdAt <= '" + toStr   + "'" : ''}`
     );
@@ -244,7 +244,7 @@ const revenueChart = async (req, res, next) => {
          ROUND(COALESCE(SUM(total), 0), 2)      AS revenue,
          COUNT(*)                               AS orderCount
        FROM orders
-       WHERE status IN ('confirmed','shipped','delivered')
+       WHERE status IN ('confirmed','shipped','delivered') AND deletedAt IS NULL
          AND createdAt >= '${fromStr}'
          AND createdAt <= '${toStr}'
        GROUP BY ${groupExpr}

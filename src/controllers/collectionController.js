@@ -2,7 +2,7 @@
  * Collections — public + admin CRUD + image upload
  */
 const { Collection, Product, ProductImage, Category } = require('../models');
-const slugify = require('../utils/slugify');
+const makeTaxonomyController = require('./taxonomyController');
 
 // GET /api/collections
 const getAll = async (req, res, next) => {
@@ -36,40 +36,10 @@ const getBySlug = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-// POST /api/admin/collections
-const create = async (req, res, next) => {
-  try {
-    const { name, note, sortOrder } = req.body;
-    if (!name) return res.status(400).json({ message: 'name is required' });
-    const slug  = slugify(name);
-    const image = req.imageUrl || req.body.imageUrl || null;
-    const col   = await Collection.create({ name, slug, note, image, sortOrder: Number(sortOrder || 0) });
-    res.status(201).json(col);
-  } catch (err) { next(err); }
-};
+// Admin list / create / update / delete — shared rules in taxonomyController.js
+// (keeps the web address on rename; deleting unlinks products, never deletes them)
+const admin = makeTaxonomyController({
+  Model: Collection, kind: 'collection', textField: 'note', fk: 'collectionId', productsNeedOne: false,
+});
 
-// PUT /api/admin/collections/:id
-const update = async (req, res, next) => {
-  try {
-    const col = await Collection.findByPk(req.params.id);
-    if (!col) return res.status(404).json({ message: 'Collection not found' });
-    const { name, note, sortOrder } = req.body;
-    const updates = { note, sortOrder };
-    if (name) { updates.name = name; updates.slug = slugify(name); }
-    if (req.imageUrl || req.body.imageUrl) updates.image = req.imageUrl || req.body.imageUrl;
-    await col.update(updates);
-    res.json(col);
-  } catch (err) { next(err); }
-};
-
-// DELETE /api/admin/collections/:id
-const remove = async (req, res, next) => {
-  try {
-    const col = await Collection.findByPk(req.params.id);
-    if (!col) return res.status(404).json({ message: 'Collection not found' });
-    await col.destroy();
-    res.json({ message: 'Collection deleted' });
-  } catch (err) { next(err); }
-};
-
-module.exports = { getAll, getBySlug, create, update, remove };
+module.exports = { getAll, getBySlug, ...admin };

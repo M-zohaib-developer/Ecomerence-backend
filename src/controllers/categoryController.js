@@ -1,8 +1,8 @@
 /**
  * Categories — public list + admin full CRUD + image upload
  */
-const { Category, Product, ProductImage } = require('../models');
-const slugify = require('../utils/slugify');
+const { Category } = require('../models');
+const makeTaxonomyController = require('./taxonomyController');
 
 // GET /api/categories
 const getAll = async (req, res, next) => {
@@ -21,40 +21,10 @@ const getBySlug = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-// POST /api/admin/categories
-const create = async (req, res, next) => {
-  try {
-    const { name, description, sortOrder } = req.body;
-    if (!name) return res.status(400).json({ message: 'name is required' });
-    const slug  = slugify(name);
-    const image = req.imageUrl || req.body.imageUrl || null;
-    const cat   = await Category.create({ name, slug, description, image, sortOrder: Number(sortOrder || 0) });
-    res.status(201).json(cat);
-  } catch (err) { next(err); }
-};
+// Admin list / create / update / delete — shared rules in taxonomyController.js
+// (keeps the web address on rename, never deletes products with a category)
+const admin = makeTaxonomyController({
+  Model: Category, kind: 'category', textField: 'description', fk: 'categoryId', productsNeedOne: true,
+});
 
-// PUT /api/admin/categories/:id
-const update = async (req, res, next) => {
-  try {
-    const cat = await Category.findByPk(req.params.id);
-    if (!cat) return res.status(404).json({ message: 'Category not found' });
-    const { name, description, sortOrder } = req.body;
-    const updates = { description, sortOrder };
-    if (name) { updates.name = name; updates.slug = slugify(name); }
-    if (req.imageUrl || req.body.imageUrl) updates.image = req.imageUrl || req.body.imageUrl;
-    await cat.update(updates);
-    res.json(cat);
-  } catch (err) { next(err); }
-};
-
-// DELETE /api/admin/categories/:id
-const remove = async (req, res, next) => {
-  try {
-    const cat = await Category.findByPk(req.params.id);
-    if (!cat) return res.status(404).json({ message: 'Category not found' });
-    await cat.destroy();
-    res.json({ message: 'Category deleted' });
-  } catch (err) { next(err); }
-};
-
-module.exports = { getAll, getBySlug, create, update, remove };
+module.exports = { getAll, getBySlug, ...admin };

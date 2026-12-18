@@ -80,14 +80,14 @@ const entries = [
   { page: 'home', section: 'testimonials', key: 'subtitle', value: 'Hear from the surgeons who choose SurgiPro for critical procedures.', type: 'text', sortOrder: 3 },
 
   /* ── SHOP · hero image ── */
-  { page: 'shop', section: 'hero', key: 'image', value: 'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1600&auto=format&fit=crop&q=80', type: 'image', sortOrder: 3 },
+  { page: 'shop', section: 'hero', key: 'image', value: '/uploads/library/forceps-sterile-packs.webp', type: 'image', sortOrder: 3 },
 
   /* ── GLOBAL · topbar ── */
   { page: 'global', section: 'topbar', key: 'phone',         value: '+92 52 123 4567',               type: 'text', sortOrder: 1 },
   { page: 'global', section: 'topbar', key: 'shippingShort', value: 'Free worldwide shipping $500+', type: 'text', sortOrder: 2 },
 
   /* ── GLOBAL · mega menu ── */
-  { page: 'global', section: 'megaMenu', key: 'featuredImage',    value: 'https://images.unsplash.com/photo-1631815587646-b85a1bb027e1?w=800&auto=format&fit=crop&q=80', type: 'image', sortOrder: 1 },
+  { page: 'global', section: 'megaMenu', key: 'featuredImage',    value: '/uploads/library/forceps-handover-gloves.webp', type: 'image', sortOrder: 1 },
   { page: 'global', section: 'megaMenu', key: 'featuredAlt',      value: 'Featured collection',           type: 'text',  sortOrder: 2 },
   { page: 'global', section: 'megaMenu', key: 'featuredEyebrow',  value: 'Featured',                      type: 'text',  sortOrder: 3 },
   { page: 'global', section: 'megaMenu', key: 'featuredTitle',    value: 'General Surgery Collection',    type: 'text',  sortOrder: 4 },

@@ -9,7 +9,12 @@
     "start": "node src/server.js",
     "seed": "node src/seed.js",
     "migrate": "node src/migrations/phase_a_add_columns.js",
-    "migrate:rollback": "node src/migrations/phase_a_rollback.js"
+    "migrate:rollback": "node src/migrations/phase_a_rollback.js",
+    "migrate:b": "node src/migrations/phase_b_order_history.js",
+    "migrate:b:rollback": "node src/migrations/phase_b_rollback.js",
+    "migrate:c": "node src/migrations/phase_c_checkout.js",
+    "migrate:c:rollback": "node src/migrations/phase_c_rollback.js",
+    "seed:featured-collections": "node src/migrations/add_featured_collections.js"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +22,7 @@
   "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
